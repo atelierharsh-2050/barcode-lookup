@@ -122,6 +122,16 @@
       }
     }
 
+    // Avoid mixed-content blocks when hosted on HTTPS (e.g., GitHub Pages)
+    if (
+      typeof window !== 'undefined' &&
+      window.location &&
+      window.location.protocol === 'https:' &&
+      /^http:\/\//i.test(url)
+    ) {
+      return 'https://' + url.slice(7);
+    }
+
     return url;
   }
 
