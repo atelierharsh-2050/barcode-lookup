@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f3f4f6" rx="16"/>
+  <path d="M130 95 L165 88 L235 88 L270 95 L315 145 L280 175 L255 150 L255 315 L145 315 L145 150 L120 175 L85 145 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="4"/>
+  <rect x="175" y="130" width="50" height="18" rx="4" fill="#dbeafe"/>
+  <text x="200" y="365" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#374151">Cotton T-Shirt (Back)</text>
+</svg>

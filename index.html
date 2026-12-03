@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barcode Lookup</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="app-title">Barcode Lookup</span>
+        <span id="fileStatus" class="file-status">No Excel loaded</span>
+      </div>
+
+      <div class="topbar-actions">
+        <select id="sheetSelect" class="control hidden" aria-label="Select worksheet"></select>
+        <label class="btn btn-primary" for="fileInput">Load Excel</label>
+        <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden />
+        <button id="columnsBtn" type="button" class="btn hidden">Columns</button>
+        <button id="demoBtn" type="button" class="btn">Try Sample</button>
+        <button id="downloadSampleBtn" type="button" class="btn">Sample .xlsx</button>
+      </div>
+    </header>
+
+    <section id="mappingPanel" class="mapping-panel hidden" aria-label="Column mapping">
+      <div class="mapping-header">
+        <strong>Match Excel Columns</strong>
+        <button id="closeMappingBtn" type="button" class="btn btn-small">Done</button>
+      </div>
+      <div class="mapping-grid">
+        <label class="map-field">
+          <span>Barcode</span>
+          <select id="map-barcode" class="control"></select>
+        </label>
+        <label class="map-field">
+          <span>Image Link(s)</span>
+          <select id="map-images" class="control"></select>
+        </label>
+        <label class="map-field">
+          <span>Product Name</span>
+          <select id="map-productName" class="control"></select>
+        </label>
+        <label class="map-field">
+          <span>Quantity Ordered</span>
+          <select id="map-quantity" class="control"></select>
+        </label>
+        <label class="map-field">
+          <span>Size</span>
+          <select id="map-size" class="control"></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="scan-bar">
+      <form id="scanForm" class="scan-form" autocomplete="off">
+        <input
+          id="barcodeInput"
+          type="text"
+          class="scan-input"
+          placeholder="Scan barcode here (auto-updates immediately)..."
+          aria-label="Barcode number"
+          autofocus
+        />
+        <button id="clearBtn" type="button" class="btn">Clear</button>
+      </form>
+    </section>
+
+    <main id="stage" class="stage">
+      <div id="emptyState" class="state-box">
+        <p class="state-title">Load your Excel file to begin</p>
+        <p class="state-sub">Drop an <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file anywhere here, or click <strong>Load Excel</strong>.</p>
+      </div>
+
+      <div id="readyState" class="state-box hidden">
+        <p class="state-title">Ready to scan</p>
+        <p class="state-sub">Scan a barcode with your handheld scanner.</p>
+      </div>
+
+      <div id="notFoundState" class="state-box state-error hidden">
+        <p class="state-title">Barcode not found</p>
+        <p id="notFoundCode" class="state-sub"></p>
+      </div>
+
+      <div id="resultView" class="result-view hidden">
+        <div id="imagesGrid" class="images-grid"></div>
+        <div class="details-card">
+          <div class="detail-name-block">
+            <span class="detail-label">Product Name</span>
+            <h1 id="resName" class="detail-name"></h1>
+          </div>
+          <div class="detail-metrics">
+            <div class="metric-box">
+              <span class="detail-label">Quantity Ordered</span>
+              <span id="resQty" class="metric-value"></span>
+            </div>
+            <div class="metric-box">
+              <span class="detail-label">Size</span>
+              <span id="resSize" class="metric-value"></span>
+            </div>
+          </div>
+          <div id="resMeta" class="detail-meta"></div>
+        </div>
+      </div>
+
+      <div id="shipmentResultView" class="shipment-view hidden">
+        <div id="shipmentHeader" class="shipment-header"></div>
+        <div id="shipmentItemsGrid" class="shipment-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay hidden">Drop Excel file to load</div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="src/lookup.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

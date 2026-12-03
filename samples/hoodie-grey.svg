@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f3f4f6" rx="16"/>
+  <path d="M135 110 Q200 70 265 110 L315 160 L280 185 L255 160 L255 315 L145 315 L145 160 L120 185 L85 160 Z" fill="#6b7280" stroke="#374151" stroke-width="4"/>
+  <circle cx="200" cy="112" r="24" fill="#4b5563"/>
+  <text x="200" y="365" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#374151">Fleece Hoodie (Grey)</text>
+</svg>
